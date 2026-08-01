@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium QR Code Generator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#667eea,#764ba2,#23a6d5,#23d5ab);
+    background-size:400% 400%;
+    animation:bg 10s ease infinite;
+    padding:20px;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.container{
+    width:430px;
+    padding:35px;
+    text-align:center;
+    border-radius:25px;
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.25);
+    box-shadow:0 20px 45px rgba(0,0,0,.3);
+}
+
+.container h1{
+    color:#fff;
+    margin-bottom:10px;
+    font-size:30px;
+}
+
+.container p{
+    color:#eee;
+    margin-bottom:25px;
+    font-size:15px;
+}
+
+input{
+    width:100%;
+    padding:16px;
+    border:none;
+    outline:none;
+    border-radius:14px;
+    font-size:16px;
+    margin-bottom:20px;
+    background:#fff;
+    transition:.3s;
+}
+
+input:focus{
+    transform:scale(1.03);
+    box-shadow:0 0 15px rgba(255,255,255,.5);
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:14px;
+    cursor:pointer;
+    font-size:17px;
+    font-weight:600;
+    color:white;
+    transition:.35s;
+}
+
+.generate{
+    background:linear-gradient(90deg,#ff512f,#dd2476);
+}
+
+.generate:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(255,0,120,.45);
+}
+
+#imgBox{
+    display:none;
+    margin-top:30px;
+    animation:popup .5s ease;
+}
+
+#imgBox img{
+    width:240px;
+    padding:15px;
+    background:#fff;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,.35);
+}
+
+@keyframes popup{
+from{
+opacity:0;
+transform:scale(.5);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+#downloadBtn{
+    display:none;
+    margin-top:20px;
+    background:linear-gradient(90deg,#00c853,#64dd17);
+}
+
+#downloadBtn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(0,255,100,.4);
+}
+
+.footer{
+    margin-top:20px;
+    color:white;
+    font-size:13px;
+    opacity:.85;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>QR Code Generator</h1>
+
+<p>Create beautiful QR codes instantly.</p>
+
+<input
+type="text"
+id="qrText"
+placeholder="Enter URL or Text"
+autocomplete="off"
+spellcheck="false">
+
+<button class="generate" onclick="generateQR()">
+Generate QR Code
+</button>
+
+<div id="imgBox">
+<img id="qrImage" alt="QR Code">
+</div>
+
+<button id="downloadBtn" onclick="downloadQR()">
+Download QR Code
+</button>
+
+<div class="footer">
+Made with ❤️ using HTML, CSS & JavaScript
+</div>
+
+</div>
+
+<script>
+
+function generateQR(){
+
+const text=document.getElementById("qrText").value.trim();
+
+if(text===""){
+alert("Please enter a URL or text.");
+return;
+}
+
+const qrImage=document.getElementById("qrImage");
+const imgBox=document.getElementById("imgBox");
+const downloadBtn=document.getElementById("downloadBtn");
+
+qrImage.src="https://api.qrserver.com/v1/create-qr-code/?size=350x350&data="+encodeURIComponent(text);
+
+qrImage.onload=function(){
+
+imgBox.style.display="block";
+
+downloadBtn.style.display="block";
+
+}
+
+}
+
+function downloadQR(){
+
+const link=document.createElement("a");
+
+link.href=document.getElementById("qrImage").src;
+
+link.download="QRCode.png";
+
+document.body.appendChild(link);
+
+link.click();
+
+document.body.removeChild(link);
+
+}
+
+</script>
+
+</body>
+</html>
